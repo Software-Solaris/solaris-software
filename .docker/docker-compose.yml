@@ -1,10 +1,16 @@
 services:
-  solaris-development:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    working_dir: /solaris
-    volumes:
-      - ..:/solaris
-      - ${HOME}/.ssh:/home/solaris/.ssh:ro
-    command: sleep infinity
+    solaris-development:
+        build:
+            context: .
+            dockerfile: Dockerfile
+            args:
+                USER_UID: ${HOST_UID}
+                USER_GID: ${HOST_GID}
+        working_dir: /solaris
+        volumes:
+            - ..:/solaris
+            - ${HOME}/.gitconfig:/home/solaris/.gitconfig:ro
+            - ${SSH_AUTH_SOCK}:/ssh-agent
+        environment:
+            SSH_AUTH_SOCK: /ssh-agent
+        command: sleep infinity

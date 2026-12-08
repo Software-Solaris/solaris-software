@@ -1,30 +1,32 @@
-FROM ubuntu:latest
-
-ENV DEBIAN_FRONTEND=noninteractive
+FROM ubuntu:24.04
+ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    sudo \
     curl \
     git \
-    gnupg2 \
     nano \
     bash-completion \
-    build-essential \
-    coreutils \
-    grep \
     clang-format \
     cppcheck \
-    cmake 
+    cmake \
+    python3 \
+    build-essential \
+    gcc-arm-none-eabi \
+    libnewlib-arm-none-eabi \
+    libstdc++-arm-none-eabi-newlib \
+    ninja-build \
+    openssh-client \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN useradd -m -s /bin/bash solaris
+ARG USER_UID
+ARG USER_GID
 
-WORKDIR /solaris
-
-COPY setup-terminal.sh /solaris/setup-terminal.sh
-RUN chmod +x /solaris/setup-terminal.sh \
-    && echo "source /etc/bash_completion.d/git-completion.bash" >> /home/solaris/.bashrc \
-    && echo "source /solaris/setup-terminal.sh" >> /home/solaris/.bashrc \
-    && chown -R solaris:solaris /solaris
+RUN userdel -r ubuntu && \
+    groupadd -g ${USER_GID} solaris-devs &&\
+    useradd -m -s /bin/bash -u ${USER_UID} -g ${USER_GID} solaris
 
 USER solaris
-RUN echo 'source /solaris/setup-terminal.sh' >> /home/solaris/.bashrc
+WORKDIR /solaris
+
+RUN echo 'source /solaris/.docker/setup-terminal.sh' >> /home/solaris/.bashrc
