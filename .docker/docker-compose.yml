@@ -6,11 +6,12 @@ services:
             args:
                 USER_UID: ${HOST_UID}
                 USER_GID: ${HOST_GID}
-        working_dir: /solaris
+        working_dir: /solaris-software
         volumes:
-            - ..:/solaris
+            - ..:/solaris-software
             - ${HOME}/.gitconfig:/home/solaris/.gitconfig:ro
             - ${SSH_AUTH_SOCK}:/ssh-agent
+            - /etc/localtime:/etc/localtime:ro
         environment:
             SSH_AUTH_SOCK: /ssh-agent
         command: sleep infinity

@@ -27,6 +27,6 @@ RUN userdel -r ubuntu && \
     useradd -m -s /bin/bash -u ${USER_UID} -g ${USER_GID} solaris
 
 USER solaris
-WORKDIR /solaris
+WORKDIR /solaris-software
 
-RUN echo 'source /solaris/.docker/setup-terminal.sh' >> /home/solaris/.bashrc
+RUN echo 'source /solaris-software/.docker/setup-terminal.sh' >> /home/solaris/.bashrc
