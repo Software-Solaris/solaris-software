@@ -1,0 +1,9 @@
+{
+    "name": "Solaris Development",
+    "dockerComposeFile": "../.docker/docker-compose.yml",
+    "service": "solaris-development",
+    "workspaceFolder": "/solaris-software",
+    "remoteUser": "solaris",
+    "updateRemoteUserUID": false,
+    "shutdownAction": "none"
+}
