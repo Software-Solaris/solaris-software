@@ -1,3 +1,4 @@
+name: solaris
 services:
     solaris-development:
         build:

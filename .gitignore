@@ -1,11 +1,9 @@
 **/solaris-v*/build/
-/.devcontainer/devcontainer.json
+**/firmware/build
 sdkconfig.old
 sdkconfig
 .clangd
-solaris-v2/sdkconfig
 settings.json 
-.espidf/
 *.cache*
 launch.json
 doc/
@@ -14,3 +12,4 @@ cppcheck-result.xml
 website/site/
 website/.venv/
 solaris-rp2350/build/
+/.docker/.env
