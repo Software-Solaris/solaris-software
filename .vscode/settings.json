@@ -1,0 +1,12 @@
+{
+    "cmake.sourceDirectory": "/home/oscar/Documentos/solaris-software/solaris-v2",
+    "git.ignoredRepositories": [
+        "firmware/pico-sdk",
+        "firmware/pico-sdk/lib/tinyusb",
+        "firmware/pico-sdk/lib/cyw43-driver",
+        "firmware/pico-sdk/lib/lwip",
+        "firmware/pico-sdk/lib/mbedtls",
+        "firmware/pico-sdk/lib/btstack",
+        "firmware/pico-sdk/lib/mbedtls/framework"
+    ]
+}

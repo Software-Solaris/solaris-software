@@ -1,3 +1,7 @@
-[submodule "solaris-v2/spp"]
-	path = solaris-v2/spp
-	url = git@github.com:Software-Solaris/solaris-packet-protocol.git
+[submodule "spp"]
+    path = firmware/spp
+    url = git@github.com:Software-Solaris/solaris-packet-protocol.git
+
+[submodule "pico-sdk"]
+	path = firmware/pico-sdk
+    url = https://github.com/raspberrypi/pico-sdk.git
